@@ -212,21 +212,7 @@ function update(){
  renderSlots();
 }
 
-function uploadFile(){
- let f=document.getElementById('file').files[0];
- let msg=document.getElementById('uploadMsg');
- if(!f){msg.textContent='Please select a file.';return;}
- if(!f.name.toLowerCase().endsWith('.py')){
-  msg.textContent='Only Python files are supported.';return;
- }
- if(f.size>2*1024*1024){
-  msg.textContent='File size must be below 100 MB.';return;
- }
- if(files.length>=3){msg.textContent='All 3 slots are full.';return;}
- files.push({name:f.name,running:false});
- msg.textContent=' upload successful: '+f.name;
- update();
-}
+
 
 function renderSlots(){
  let box=document.getElementById('slotList');
