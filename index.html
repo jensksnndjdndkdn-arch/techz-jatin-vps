@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techz Jatin VPS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b0a;color:#eafff1;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#101713;
+ border-bottom:1px solid #17452c;
+}
+.logo{font-size:23px;font-weight:bold;color:#35ff83}
+.logo span{color:white}
+header p{color:#8ca99a;font-size:12px}
+.container{padding:16px;max-width:850px;margin:auto}
+.card{
+ background:#111a14;border:1px solid #21452e;
+ border-radius:13px;padding:17px;margin-bottom:14px;
+}
+h3{margin-top:0;color:#4cff91}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.stat{
+ background:#15231a;padding:15px;border-radius:10px;
+ border:1px solid #244c31;
+}
+.stat b{font-size:22px;color:#4cff91}
+.stat p{font-size:12px;color:#a3b8a9;margin-bottom:0}
+button,.upload{
+ background:#123d25;color:#66ff9e;
+ border:1px solid #2d9e58;border-radius:8px;
+ padding:11px 13px;font-weight:bold;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+button:hover{background:#1c5934}
+.menu{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:9px;
+}
+.slot{
+ border:1px solid #285239;border-radius:10px;
+ padding:13px;margin:9px 0;background:#0b120e;
+}
+.slot small{color:#9ab5a1}
+.status{color:#4cff91;font-size:12px}
+input{max-width:100%;color:white}
+input[type=file]{width:100%;margin:12px 0}
+input[type=text],input[type=number]{
+ width:100%;padding:12px;background:#080e0a;
+ color:white;border:1px solid #31533a;border-radius:8px;
+ margin:8px 0;
+}
+.tab{display:none}
+.tab.active{display:block}
+.muted{color:#9aafa0;font-size:13px}
+.danger{color:#ff7777;border-color:#753737}
+footer{text-align:center;padding:25px;color:#718578;font-size:12px}
+@media(max-width:400px){
+ .menu{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TECHZ <span>JATIN VPS</span></div>
+ <p>Python Hosting Management Platform</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+ <h3>Welcome to Techz Jatin VPS 🚀</h3>
+ <p class="muted">Manage your Python hosting from one dashboard.</p>
+ <div class="stats">
+  <div class="stat"><b id="credits">30</b><p>My Credits</p></div>
+  <div class="stat"><b id="slots">0/3</b><p>Used Slots</p></div>
+  <div class="stat"><b id="running">0</b><p>Running Bots</p></div>
+  <div class="stat"><b id="users">1</b><p>Users (Demo)</p></div>
+ </div>
+</div>
+
+<div class="card">
+ <h3>Dashboard Menu</h3>
+ <div class="menu">
+  <button onclick="show('home')">🏠 Home</button>
+  <button onclick="show('upload')">📤 Upload Python</button>
+  <button onclick="show('myslots')">🖥 My Slots</button>
+  <button onclick="show('creditsTab')">💎 My Credits</button>
+  <button onclick="show('premium')">💰 Premium Plans</button>
+  <button onclick="show('help')">⚠️ Help Center</button>
+  <button onclick="show('admin')">🛡 Admin Dashboard</button>
+ </div>
+</div>
+
+<div id="home" class="tab active card">
+ <h3>🏠 Home</h3>
+ <p>Welcome to your hosting dashboard.</p>
+ <p class="muted">Only Python (.py) files are supported.</p>
+ <button onclick="show('upload')">Upload Your Bot</button>
+</div>
+
+<div id="upload" class="tab card">
+ <h3>📤 Upload Python File</h3>
+ <p class="muted">Select a Python .py file (maximum 2 MB).</p>
+ <input type="file" id="file" accept=".py">
+ <button onclick="uploadFile()">Upload File</button>
+ <p id="uploadMsg" class="muted"></p>
+</div>
+
+<div id="myslots" class="tab card">
+ <h3>🖥 My Hosting Slots</h3>
+ <div id="slotList"></div>
+ <p class="muted">Demo controls only. Actual hosting requires a secure backend.</p>
+</div>
+
+<div id="creditsTab" class="tab card">
+ <h3>💎 My Credits</h3>
+ <p>Available Credits: <b id="creditPage">30</b></p>
+ <button onclick="claim()">🎁 Daily Claim (+5)</button>
+ <p id="claimMsg" class="muted"></p>
+</div>
+
+<div id="premium" class="tab card">
+ <h3>💰 Premium Plans</h3>
+ <p>1 Slot – ₹30 / 30 Days</p>
+ <p>2 Slots – ₹30 / 30 Days</p>
+ <p>3 Slots – ₹30 / 30 Days</p>
+ <p>All Slots – ₹150 / 30 Days</p>
+ <p class="muted">Demo plans. Payment activation is not connected.</p>
+</div>
+
+<div id="help" class="tab card">
+ <h3>⚠️ Help Center</h3>
+ <p>1. Upload a Python file.</p>
+ <p>2. Select your hosting slot.</p>
+ <p>3. Start your bot using the control panel.</p>
+ <p class="muted">Support: @Exploit_own</p>
+</div>
+
+<div id="admin" class="tab card">
+ <h3>🛡 Admin Dashboard</h3>
+ <p class="muted">Visual demo. Real admin authentication must be added on the backend.</p>
+ <div class="menu">
+  <button onclick="adminAction('Add Credits')">➕ Add Credits</button>
+  <button onclick="adminAction('Remove Credits')">➖ Remove Credits</button>
+  <button onclick="adminAction('All Users')">👥 All Users</button>
+  <button onclick="adminAction('Timing List')">⏱ Timing List</button>
+  <button onclick="adminAction('Message All')">📢 Message All</button>
+  <button onclick="adminAction('Block User')">🔒 Block User</button>
+  <button onclick="adminAction('Unlock User')">🔓 Unlock User</button>
+  <button onclick="adminAction('Manager Update')">📁 Upload Manager Update</button>
+  <button onclick="adminAction('Hosting Stats')">📊 Hosting Stats</button>
+ </div>
+ <p id="adminMsg" class="muted"></p>
+</div>
+
+</div>
+
+<footer>
+ TECHZ JATIN VPS<br>
+ Developed by Jatin 🚀
+</footer>
+
+<script>
+let credits=30;
+let files=[];
+let claimed=false;
+
+function show(id){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function update(){
+ document.getElementById('credits').textContent=credits;
+ document.getElementById('creditPage').textContent=credits;
+ document.getElementById('slots').textContent=files.length+'/3';
+ document.getElementById('running').textContent=files.filter(x=>x.running).length;
+ renderSlots();
+}
+
+function uploadFile(){
+ let f=document.getElementById('file').files[0];
+ let msg=document.getElementById('uploadMsg');
+ if(!f){msg.textContent='Please select a file.';return;}
+ if(!f.name.toLowerCase().endsWith('.py')){
+  msg.textContent='Only Python files are supported.';return;
+ }
+ if(f.size>2*1024*1024){
+  msg.textContent='File size must be below 2 MB.';return;
+ }
+ if(files.length>=3){msg.textContent='All 3 slots are full.';return;}
+ files.push({name:f.name,running:false});
+ msg.textContent='Demo upload successful: '+f.name;
+ update();
+}
+
+function renderSlots(){
+ let box=document.getElementById('slotList');
+ box.innerHTML='';
+ for(let i=0;i<3;i++){
+  let f=files[i];
+  let div=document.createElement('div');
+  div.className='slot';
+  div.innerHTML='<b>Slot '+(i+1)+'</b><br>';
+  if(!f){
+   div.innerHTML+='<small>Empty Slot</small>';
+  }else{
+   let name=document.createElement('p');
+   name.textContent=f.name;
+   let status=document.createElement('p');
+   status.className='status';
+   status.textContent=f.running?'● Running (Demo)':'● Stopped';
+   let btn=document.createElement('button');
+   btn.textContent=f.running?'Stop Bot':'Start Bot';
+   btn.onclick=()=>toggle(i);
+   div.append(name,status,btn);
+  }
+  box.appendChild(div);
+ }
+}
+
+function toggle(i){
+ files[i].running=!files[i].running;
+ update();
+}
+
+function claim(){
+ let msg=document.getElementById('claimMsg');
+ if(claimed){msg.textContent='Daily claim already used.';return;}
+ credits+=5;
+ claimed=true;
+ msg.textContent='+5 demo credits added!';
+ update();
+}
+
+function adminAction(name){
+ document.getElementById('adminMsg').textContent=
+ name+' selected. Backend connection required.';
+}
+
+update();
+</script>
+</body>
+</html>
