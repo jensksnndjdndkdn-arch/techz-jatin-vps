@@ -85,7 +85,11 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
   <div class="stat"><b id="users">1</b><p>Users (Demo)</p></div>
  </div>
 </div>
-
+<div class="card">
+ <h3>🟢 Backend Server Status</h3>
+ <p id="serverStatus">Checking server...</p>
+ <button onclick="checkServer()">🔄 Check Server</button>
+</div>
 <div class="card">
  <h3>Dashboard Menu</h3>
  <div class="menu">
@@ -108,7 +112,7 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
 
 <div id="upload" class="tab card">
  <h3>📤 Upload Python File</h3>
- <p class="muted">Select a Python .py file (maximum 2 MB).</p>
+ <p class="muted">Select a Python .py file (maximum 100 MB).</p>
  <input type="file" id="file" accept=".py">
  <button onclick="uploadFile()">Upload File</button>
  <p id="uploadMsg" class="muted"></p>
@@ -168,7 +172,29 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
  Developed by Jatin 🚀
 </footer>
 
-<script>
+<script>async function checkServer(){
+ const status = document.getElementById('serverStatus');
+ status.textContent = 'Connecting...';
+
+ try {
+  const response = await fetch(
+   'https://techz-jatin-vps.onrender.com/health'
+  );
+
+  if(!response.ok) throw new Error('Server error');
+
+  const data = await response.json();
+
+  status.textContent = data.healthy
+   ? '🟢 Backend Online'
+   : '🔴 Backend Offline';
+
+ } catch(error) {
+  status.textContent = '🔴 Connection Failed';
+ }
+}
+
+checkServer();
 let credits=30;
 let files=[];
 let claimed=false;
@@ -194,11 +220,11 @@ function uploadFile(){
   msg.textContent='Only Python files are supported.';return;
  }
  if(f.size>2*1024*1024){
-  msg.textContent='File size must be below 2 MB.';return;
+  msg.textContent='File size must be below 100 MB.';return;
  }
  if(files.length>=3){msg.textContent='All 3 slots are full.';return;}
  files.push({name:f.name,running:false});
- msg.textContent='Demo upload successful: '+f.name;
+ msg.textContent=' upload successful: '+f.name;
  update();
 }
 
