@@ -16,7 +16,7 @@ FRONTEND = "https://jensksnndjdndkdn-arch.github.io"
 CORS(
     app,
     resources={
-        r"/api/*": {
+        r"/*": {
             "origins": [FRONTEND],
             "allow_headers": ["Content-Type", "Authorization"],
             "methods": ["GET", "POST", "DELETE", "OPTIONS"]
