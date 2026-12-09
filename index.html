@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,63 +6,34 @@
 <title>Techz Jatin VPS</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080b0a;color:#eafff1;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;background:#101713;
- border-bottom:1px solid #17452c;
-}
+body{margin:0;background:#080b0a;color:#eafff1;font-family:Arial,sans-serif}
+header{padding:22px;background:#101713;border-bottom:1px solid #17452c}
 .logo{font-size:23px;font-weight:bold;color:#35ff83}
 .logo span{color:white}
 header p{color:#8ca99a;font-size:12px}
 .container{padding:16px;max-width:850px;margin:auto}
-.card{
- background:#111a14;border:1px solid #21452e;
- border-radius:13px;padding:17px;margin-bottom:14px;
-}
+.card{background:#111a14;border:1px solid #21452e;border-radius:13px;padding:17px;margin-bottom:14px}
 h3{margin-top:0;color:#4cff91}
-.stats{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-}
-.stat{
- background:#15231a;padding:15px;border-radius:10px;
- border:1px solid #244c31;
-}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#15231a;padding:15px;border-radius:10px;border:1px solid #244c31}
 .stat b{font-size:22px;color:#4cff91}
 .stat p{font-size:12px;color:#a3b8a9;margin-bottom:0}
-button,.upload{
- background:#123d25;color:#66ff9e;
- border:1px solid #2d9e58;border-radius:8px;
- padding:11px 13px;font-weight:bold;cursor:pointer;
-}
-button:active{transform:scale(.97)}
+button{background:#123d25;color:#66ff9e;border:1px solid #2d9e58;border-radius:8px;padding:11px 13px;font-weight:bold;cursor:pointer;margin:3px}
 button:hover{background:#1c5934}
-.menu{
- display:grid;grid-template-columns:repeat(2,1fr);gap:9px;
-}
-.slot{
- border:1px solid #285239;border-radius:10px;
- padding:13px;margin:9px 0;background:#0b120e;
-}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.slot{border:1px solid #285239;border-radius:10px;padding:13px;margin:9px 0;background:#0b120e}
 .slot small{color:#9ab5a1}
 .status{color:#4cff91;font-size:12px}
 input{max-width:100%;color:white}
 input[type=file]{width:100%;margin:12px 0}
-input[type=text],input[type=number]{
- width:100%;padding:12px;background:#080e0a;
- color:white;border:1px solid #31533a;border-radius:8px;
- margin:8px 0;
-}
+input[type=password]{width:100%;padding:12px;background:#080e0a;color:white;border:1px solid #31533a;border-radius:8px;margin:8px 0}
 .tab{display:none}
 .tab.active{display:block}
 .muted{color:#9aafa0;font-size:13px}
 .danger{color:#ff7777;border-color:#753737}
 footer{text-align:center;padding:25px;color:#718578;font-size:12px}
-@media(max-width:400px){
- .menu{grid-template-columns:1fr 1fr}
-}
+.file-item{padding:12px;border:1px solid #285239;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+@media(max-width:400px){.menu{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -77,29 +47,30 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
 
 <div class="card">
  <h3>Welcome to Techz Jatin VPS 🚀</h3>
- <p class="muted">Manage your Python hosting from one dashboard.</p>
+ <p class="muted">Manage your Python files from one dashboard.</p>
  <div class="stats">
-  <div class="stat"><b id="credits">30</b><p>My Credits</p></div>
-  <div class="stat"><b id="slots">0/3</b><p>Used Slots</p></div>
-  <div class="stat"><b id="running">0</b><p>Running Bots</p></div>
-  <div class="stat"><b id="users">1</b><p>Users (Demo)</p></div>
+  <div class="stat"><b id="credits">30</b><p>My Credits (Demo)</p></div>
+  <div class="stat"><b id="slots">0/3</b><p>Uploaded Files</p></div>
+  <div class="stat"><b>0</b><p>Running Bots</p></div>
+  <div class="stat"><b>1</b><p>Users (Demo)</p></div>
  </div>
 </div>
+
 <div class="card">
  <h3>🟢 Backend Server Status</h3>
  <p id="serverStatus">Checking server...</p>
  <button onclick="checkServer()">🔄 Check Server</button>
 </div>
+
 <div class="card">
  <h3>Dashboard Menu</h3>
  <div class="menu">
   <button onclick="show('home')">🏠 Home</button>
   <button onclick="show('upload')">📤 Upload Python</button>
-  <button onclick="show('myslots')">🖥 My Slots</button>
+  <button onclick="show('myslots')">🖥 My Files</button>
   <button onclick="show('creditsTab')">💎 My Credits</button>
   <button onclick="show('premium')">💰 Premium Plans</button>
   <button onclick="show('help')">⚠️ Help Center</button>
-  <button onclick="show('admin')">🛡 Admin Dashboard</button>
  </div>
 </div>
 
@@ -112,23 +83,33 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
 
 <div id="upload" class="tab card">
  <h3>📤 Upload Python File</h3>
- <p class="muted">Select a Python .py file (maximum 100 MB).</p>
- <input type="file" id="file" accept=".py">
- <button onclick="uploadFile()">Upload File</button>
- <p id="uploadMsg" class="muted"></p>
+ <p class="muted">Enter your private API Key to unlock uploading.</p>
+
+ <input type="password" id="apiKey" placeholder="Enter your API Key" autocomplete="off">
+ <button onclick="verifyKey()">🔐 Verify API Key</button>
+ <button onclick="logout()">Logout</button>
+ <p id="keyMsg" class="muted"></p>
+
+ <div id="uploadArea" style="display:none">
+  <hr style="border-color:#21452e">
+  <p class="muted">Select a Python file. Maximum size: 50 MB.</p>
+  <input type="file" id="file" accept=".py">
+  <button onclick="uploadFile()">📤 Upload File</button>
+  <p id="uploadMsg" class="muted"></p>
+ </div>
 </div>
 
 <div id="myslots" class="tab card">
- <h3>🖥 My Hosting Slots</h3>
- <div id="slotList"></div>
- <p class="muted">Demo controls only. Actual hosting requires a secure backend.</p>
+ <h3>🖥 My Uploaded Files</h3>
+ <button onclick="loadFiles()">🔄 Refresh Files</button>
+ <div id="fileList" class="muted">Verify your API Key in Upload Python first.</div>
+ <p class="muted">Files are stored temporarily. Bots are not executed by this dashboard.</p>
 </div>
 
 <div id="creditsTab" class="tab card">
  <h3>💎 My Credits</h3>
  <p>Available Credits: <b id="creditPage">30</b></p>
- <button onclick="claim()">🎁 Daily Claim (+5)</button>
- <p id="claimMsg" class="muted"></p>
+ <p class="muted">Demo credits only.</p>
 </div>
 
 <div id="premium" class="tab card">
@@ -142,27 +123,10 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
 
 <div id="help" class="tab card">
  <h3>⚠️ Help Center</h3>
- <p>1. Upload a Python file.</p>
- <p>2. Select your hosting slot.</p>
- <p>3. Start your bot using the control panel.</p>
+ <p>1. Verify your private API Key.</p>
+ <p>2. Select a Python .py file.</p>
+ <p>3. Upload and view your saved files.</p>
  <p class="muted">Support: @Exploit_own</p>
-</div>
-
-<div id="admin" class="tab card">
- <h3>🛡 Admin Dashboard</h3>
- <p class="muted">Visual demo. Real admin authentication must be added on the backend.</p>
- <div class="menu">
-  <button onclick="adminAction('Add Credits')">➕ Add Credits</button>
-  <button onclick="adminAction('Remove Credits')">➖ Remove Credits</button>
-  <button onclick="adminAction('All Users')">👥 All Users</button>
-  <button onclick="adminAction('Timing List')">⏱ Timing List</button>
-  <button onclick="adminAction('Message All')">📢 Message All</button>
-  <button onclick="adminAction('Block User')">🔒 Block User</button>
-  <button onclick="adminAction('Unlock User')">🔓 Unlock User</button>
-  <button onclick="adminAction('Manager Update')">📁 Upload Manager Update</button>
-  <button onclick="adminAction('Hosting Stats')">📊 Hosting Stats</button>
- </div>
- <p id="adminMsg" class="muted"></p>
 </div>
 
 </div>
@@ -172,93 +136,195 @@ footer{text-align:center;padding:25px;color:#718578;font-size:12px}
  Developed by Jatin 🚀
 </footer>
 
-<script>async function checkServer(){
- const status = document.getElementById('serverStatus');
- status.textContent = 'Connecting...';
+<script>
+const API = "https://techz-jatin-vps.onrender.com";
+let sessionToken = sessionStorage.getItem("tj_vps_session") || "";
 
- try {
-  const response = await fetch(
-   'https://techz-jatin-vps.onrender.com/health'
-  );
+function show(id){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
 
-  if(!response.ok) throw new Error('Server error');
+async function checkServer(){
+ const status=document.getElementById("serverStatus");
+ status.textContent="Connecting...";
+ try{
+  const r=await fetch(API+"/health");
+  if(!r.ok) throw new Error();
+  const d=await r.json();
+  status.textContent=d.healthy?"🟢 Backend Online":"🔴 Backend Offline";
+ }catch(e){
+  status.textContent="🔴 Connection Failed";
+ }
+}
 
-  const data = await response.json();
+function authHeaders(){
+ return {"Authorization":"Bearer "+sessionToken};
+}
 
-  status.textContent = data.healthy
-   ? '🟢 Backend Online'
-   : '🔴 Backend Offline';
+function setSession(token){
+ sessionToken=token;
+ sessionStorage.setItem("tj_vps_session",token);
+ document.getElementById("uploadArea").style.display="block";
+ document.getElementById("keyMsg").textContent="✅ API Key verified. Upload unlocked.";
+}
 
- } catch(error) {
-  status.textContent = '🔴 Connection Failed';
+async function verifyKey(){
+ const key=document.getElementById("apiKey").value;
+ const msg=document.getElementById("keyMsg");
+
+ if(!key.trim()){
+  msg.textContent="Please enter your API Key.";
+  return;
+ }
+
+ msg.textContent="Verifying...";
+
+ try{
+  const r=await fetch(API+"/api/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({key:key})
+  });
+
+  const d=await r.json();
+
+  if(!r.ok) throw new Error(d.error || "Verification failed");
+
+  document.getElementById("apiKey").value="";
+  setSession(d.session);
+  loadFiles();
+ }catch(e){
+  msg.textContent="❌ "+e.message;
+ }
+}
+
+function logout(){
+ sessionToken="";
+ sessionStorage.removeItem("tj_vps_session");
+ document.getElementById("uploadArea").style.display="none";
+ document.getElementById("apiKey").value="";
+ document.getElementById("keyMsg").textContent="Logged out.";
+ document.getElementById("fileList").textContent="Verify your API Key first.";
+}
+
+async function uploadFile(){
+ const input=document.getElementById("file");
+ const msg=document.getElementById("uploadMsg");
+ const f=input.files[0];
+
+ if(!sessionToken){
+  msg.textContent="Please verify your API Key first.";
+  return;
+ }
+ if(!f){
+  msg.textContent="Please select a file.";
+  return;
+ }
+ if(!f.name.toLowerCase().endsWith(".py")){
+  msg.textContent="Only Python files are allowed.";
+  return;
+ }
+ if(f.size>50*1024*1024){
+  msg.textContent="File must be 50 MB or smaller.";
+  return;
+ }
+
+ const data=new FormData();
+ data.append("file",f);
+ msg.textContent="Uploading... Please wait.";
+
+ try{
+  const r=await fetch(API+"/api/upload",{
+   method:"POST",
+   headers:authHeaders(),
+   body:data
+  });
+  const d=await r.json();
+
+  if(!r.ok) throw new Error(d.error || "Upload failed");
+
+  msg.textContent="✅ Uploaded: "+d.file.name;
+  input.value="";
+  loadFiles();
+ }catch(e){
+  msg.textContent="❌ "+e.message;
+ }
+}
+
+async function loadFiles(){
+ const box=document.getElementById("fileList");
+ if(!sessionToken){
+  box.textContent="Verify your API Key first.";
+  return;
+ }
+
+ box.textContent="Loading files...";
+
+ try{
+  const r=await fetch(API+"/api/files",{headers:authHeaders()});
+  const d=await r.json();
+
+  if(!r.ok) throw new Error(d.error || "Could not load files");
+
+  box.innerHTML="";
+  const files=d.files || [];
+  document.getElementById("slots").textContent=files.length+"/20";
+
+  if(!files.length){
+   box.textContent="No files uploaded yet.";
+   return;
+  }
+
+  files.forEach(f=>{
+   const item=document.createElement("div");
+   item.className="file-item";
+
+   const name=document.createElement("b");
+   name.textContent="🐍 "+f.name;
+
+   const date=document.createElement("p");
+   date.className="muted";
+   date.textContent=f.uploaded_at || "";
+
+   const del=document.createElement("button");
+   del.className="danger";
+   del.textContent="Delete File";
+   del.onclick=()=>deleteFile(f.id);
+
+   item.append(name,date,del);
+   box.appendChild(item);
+  });
+ }catch(e){
+  box.textContent="❌ "+e.message;
+ }
+}
+
+async function deleteFile(id){
+ if(!confirm("Are you sure you want to delete this file?")) return;
+
+ try{
+  const r=await fetch(API+"/api/files/"+encodeURIComponent(id),{
+   method:"DELETE",
+   headers:authHeaders()
+  });
+  const d=await r.json();
+
+  if(!r.ok) throw new Error(d.error || "Delete failed");
+
+  loadFiles();
+ }catch(e){
+  alert("❌ "+e.message);
  }
 }
 
 checkServer();
-let credits=30;
-let files=[];
-let claimed=false;
 
-function show(id){
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+if(sessionToken){
+ document.getElementById("uploadArea").style.display="block";
+ document.getElementById("keyMsg").textContent="Session restored for this tab.";
+ loadFiles();
 }
-
-function update(){
- document.getElementById('credits').textContent=credits;
- document.getElementById('creditPage').textContent=credits;
- document.getElementById('slots').textContent=files.length+'/3';
- document.getElementById('running').textContent=files.filter(x=>x.running).length;
- renderSlots();
-}
-
-
-
-function renderSlots(){
- let box=document.getElementById('slotList');
- box.innerHTML='';
- for(let i=0;i<3;i++){
-  let f=files[i];
-  let div=document.createElement('div');
-  div.className='slot';
-  div.innerHTML='<b>Slot '+(i+1)+'</b><br>';
-  if(!f){
-   div.innerHTML+='<small>Empty Slot</small>';
-  }else{
-   let name=document.createElement('p');
-   name.textContent=f.name;
-   let status=document.createElement('p');
-   status.className='status';
-   status.textContent=f.running?'● Running (Demo)':'● Stopped';
-   let btn=document.createElement('button');
-   btn.textContent=f.running?'Stop Bot':'Start Bot';
-   btn.onclick=()=>toggle(i);
-   div.append(name,status,btn);
-  }
-  box.appendChild(div);
- }
-}
-
-function toggle(i){
- files[i].running=!files[i].running;
- update();
-}
-
-function claim(){
- let msg=document.getElementById('claimMsg');
- if(claimed){msg.textContent='Daily claim already used.';return;}
- credits+=5;
- claimed=true;
- msg.textContent='+5 demo credits added!';
- update();
-}
-
-function adminAction(name){
- document.getElementById('adminMsg').textContent=
- name+' selected. Backend connection required.';
-}
-
-update();
 </script>
 </body>
 </html>
